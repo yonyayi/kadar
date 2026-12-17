@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KADAR – Kompas Digital Investor Muda ETF Emas (Purwarupa)</title>
+<meta name="claude:search" content="Purwarupa web interaktif KADAR, ukuran yang membagi nilai aktiva bersih dengan harga pasar ETF emas syariah sebelum investor muda menekan tombol beli. Berisi simulator layar beli, dasbor data esai, rancangan uji acak, dan penjelasan cara kerja. Berlatar partikel emas, mirip kalkulator premium dan diskon ETF.">
+<style>
+:root{--bg:#fbf5e4;--bg2:#f1e3b6;--ink:#10343a;--mut:#56686a;--gold:#b8860b;--card:rgba(255,252,242,.74);--line:rgba(16,52,58,.16);--ok:#1f7a4d;--warn:#b45f06;--bad:#b3261e;--btn:#0e3f45;--onbtn:#fdf3d4;--mx:50%;--my:15%;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1d21;--bg2:#14333b;--ink:#f6ecd0;--mut:#a9b7b3;--gold:#e8b93c;--card:rgba(13,36,41,.7);--line:rgba(232,185,60,.25);--ok:#58d39a;--warn:#f0a53a;--bad:#ff8a80;--btn:#e8b93c;--onbtn:#0b1d21}}
+:root[data-theme=dark]{--bg:#0b1d21;--bg2:#14333b;--ink:#f6ecd0;--mut:#a9b7b3;--gold:#e8b93c;--card:rgba(13,36,41,.7);--line:rgba(232,185,60,.25);--ok:#58d39a;--warn:#f0a53a;--bad:#ff8a80;--btn:#e8b93c;--onbtn:#0b1d21}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(640px circle at var(--mx) var(--my),rgba(232,185,60,.22),transparent 65%),linear-gradient(160deg,var(--bg),var(--bg2)) fixed}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:14px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:.2em 0 .45em}
+h1{font-size:clamp(1.6rem,4.5vw,2.4rem)}h2{font-size:1.35rem}h3{font-size:1.05rem}
+small,.mut{color:var(--mut)}
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:6px 0 2px}
+header #th{justify-self:end}
+.brand{display:flex;align-items:center;gap:10px}.brand b{font:700 1.6rem Georgia,serif;letter-spacing:.14em;color:var(--gold)}.brand small{display:block;line-height:1.2}
+.t{font-style:normal;font-size:.72rem;font-weight:700;padding:1px 7px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.t.n{color:var(--ok)}.t.d{color:var(--warn)}.t.s{color:var(--gold)}.t.r{color:var(--mut)}
+nav{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:99px;background:var(--card);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+nav a{display:flex;align-items:center;gap:7px;padding:8px 16px;border-radius:99px;color:var(--ink);text-decoration:none;font-weight:600;font-size:.92rem;transition:background .2s}
+nav a:hover{background:rgba(232,185,60,.18)}
+nav a[aria-current=page]{background:var(--btn);color:var(--onbtn)}
+nav svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card.c{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.card.fl{display:flex;flex-direction:column}
+.fl>small:last-child{margin-top:auto;padding-top:6px}
+.fl .sc{flex:1;display:flex}.fl .sc>*{margin:auto}
+section>h1{text-align:center;margin-top:.5em}
+section>h1+p{max-width:68ch;margin:0 auto 18px;text-align:center}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px 14px;margin-top:10px}
+.legend div{display:flex;gap:8px;align-items:center;font-size:.84rem;color:var(--ink)}
+@media(max-width:720px){header{grid-template-columns:1fr auto}
+ nav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:5;justify-content:space-around;box-shadow:0 8px 28px rgba(0,0,0,.2)}
+ nav a{flex:1;flex-direction:column;gap:2px;padding:6px 4px;border-radius:18px;font-size:.72rem;text-align:center}
+ .wrap{padding-bottom:104px}}
+section{display:none}section.on{display:block}
+.g{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.card{background:var(--card);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 6px 24px rgba(184,134,11,.08)}
+label{display:block;font-size:.82rem;font-weight:600;margin:8px 0 2px}
+input,textarea{width:100%;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.55);color:inherit;font:inherit}
+:root[data-theme=dark] input,:root[data-theme=dark] textarea{background:rgba(0,0,0,.25)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) input,:root:not([data-theme=light]) textarea{background:rgba(0,0,0,.25)}}
+input[type=range]{padding:0;accent-color:var(--gold)}
+button{cursor:pointer;font:inherit;font-weight:600;padding:8px 14px;border-radius:10px;border:1px solid var(--btn);background:var(--btn);color:var(--onbtn)}
+button.o{background:transparent;color:var(--ink);border-color:var(--line)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.big{font:700 2.8rem/1 Georgia,serif}
+.chip{display:inline-block;padding:2px 10px;border-radius:99px;font-weight:700;font-size:.82rem;color:#fff}
+.ok{background:var(--ok)}.warn{background:var(--warn)}.bad{background:var(--bad)}
+.step{border-left:4px solid var(--gold);padding:4px 10px;margin:8px 0}
+.step b{color:var(--gold)}
+.kpi{font:700 1.9rem Georgia,serif;color:var(--gold)}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.sc{overflow-x:auto}
+svg{max-width:100%;height:auto}
+.log{max-height:170px;overflow:auto;font-size:.84rem;margin:0;padding-left:18px}
+.chips span{display:inline-block;margin:2px;padding:0 6px;border-radius:6px;border:1px solid var(--line);font-size:.78rem}
+[hidden]{display:none!important}
+footer{margin:18px 0 8px;font-size:.8rem;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="wrap">
+<header>
+ <div class="brand"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,2 25,9 33,7 31,15 38,20 31,25 33,33 25,31 20,38 15,31 7,33 9,25 2,20 9,15 7,7 15,9" fill="#0e3f45" stroke="#e8b93c" stroke-width="2"/><circle cx="20" cy="20" r="7" fill="none" stroke="#e8b93c" stroke-width="2.5"/></svg><div><b>KADAR</b><small>Kompas Digital Investor Muda ETF Emas</small></div></div>
+ <nav aria-label="Menu"><a href="#kompas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Kompas</span></a><a href="#dasbor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-7"/></svg><span>Dasbor</span></a><a href="#uji"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h.01M15 9h.01M9 15h.01M15 15h.01"/></svg><span>Uji acak</span></a><a href="#cara"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg><span>Cara kerja</span></a></nav>
+ <button class="o" id="th" type="button" aria-label="Ganti tema terang atau gelap">Tema</button>
+</header>
+<main>
+
+<section id="kompas">
+ <h1>Melampaui Label Syariah</h1>
+ <p>Emasnya halal dan hampir murni. Tetapi, dari uang yang Anda bayar, berapa persen yang benar-benar menjadi nilai emas? Isi harga dan NAB, lalu lihat KADAR sebelum menekan tombol beli.</p>
+ <div class="g">
+  <div class="card">
+   <h2>Masukan <i class="t n" id="srcTag">Data naskah</i></h2>
+   <div class="row" id="pre"></div>
+   <label for="inH">Harga pasar per unit (Rp)</label><input id="inH" type="number" step="any" min="0">
+   <input id="rgH" type="range" aria-label="Geser harga pasar">
+   <label for="inN">NAB per unit, indikatif (Rp)</label><input id="inN" type="number" step="any" min="0">
+   <label for="inM">Nominal pembelian (Rp)</label><input id="inM" type="number" step="10000" min="0">
+   <label for="inA">Ambang Pagar: <output id="oA"></output> (naskah: 98)</label><input id="inA" type="range" min="90" max="100" step="0.5">
+   <p class="mut" id="err" role="alert" style="color:var(--bad)"></p>
+  </div>
+  <div class="card c" style="text-align:center">
+   <h2>KADAR</h2>
+   <div id="gauge"></div>
+   <div class="big" id="kv">–</div>
+   <div><span class="chip" id="kc"></span></div>
+   <p id="kt" style="margin:.6em 0 0"></p>
+  </div>
+ </div>
+ <h2 style="margin-top:18px">Baca, Pagar, dan Balas</h2>
+ <div class="g">
+  <div class="card">
+   <div class="step"><b>1. Baca</b> – layar beli menampilkan KADAR dan selisihnya dalam rupiah. <i class="t n">Fungsional</i></div>
+   <div class="step"><b>2. Pagar</b> – di bawah ambang, aplikasi menyarankan harga batas mendekati NAB; keputusan tetap milik investor. <i class="t n">Fungsional</i></div>
+   <div class="step"><b>3. Balas</b> – KADAR yang terus rendah diteruskan ke dealer dan BEI. <i class="t s">Simulasi</i></div>
+   <div id="balas"></div>
+   <div class="row"><button id="cat" type="button">Catat pengamatan hari ini</button><button class="o" id="demoSeri" type="button">Isi data demo</button></div>
+   <div id="sinyal" role="status" style="margin-top:8px"></div>
+  </div>
+  <div class="card fl">
+   <h3>Simulasi layar beli <i class="t s">Simulasi</i></h3>
+   <div class="row" style="justify-content:space-between"><b>ETF Emas Syariah</b><span id="mk"></span></div>
+   <div id="baca" style="margin:8px 0"></div>
+   <button id="beli" type="button">Beli</button>
+   <div id="dlg" hidden style="margin-top:8px;padding:10px;border:1px dashed var(--gold);border-radius:12px">
+    <p id="dlgT" style="margin:0 0 8px"></p>
+    <div class="row"><button id="pb" type="button"></button><button class="o" id="tb" type="button">Tetap beli di harga pasar</button></div>
+   </div>
+   <p id="hasil" role="status" class="mut"></p>
+   <div style="margin-top:auto;border-top:1px solid var(--line);padding-top:8px"><b style="font-size:.86rem">Riwayat aksi</b><p class="mut" id="logE" style="margin:4px 0 0;font-size:.84rem">Belum ada aksi. Tekan Beli atau catat pengamatan.</p><ol class="log" id="log" aria-label="Log aksi"></ol></div>
+  </div>
+ </div>
+</section>
+
+<section id="dasbor">
+ <h1>Dasbor</h1>
+ <div class="g">
+  <div class="card fl"><div class="kpi">34,92 juta</div>investor pasar modal, naik 71,47 persen sepanjang 2026 <i class="t n">Data naskah</i><br><small>OJK (2026b)</small></div>
+  <div class="card fl"><div class="kpi">5 ETF</div>emas syariah pertama tercatat di BEI pada 10 Agustus 2026 <i class="t n">Data naskah</i><br><small>BEI et al. (2026)</small></div>
+  <div class="card fl"><div class="kpi">2 dari 4</div>produk yang diperiksa 15 Desember masih di bawah 98, ±61 persen dana kelolaan ETF emas akhir November <i class="t n">Data naskah</i><br><small>Diolah dari Bareksa, Google Finance, OJK</small></div>
+ </div>
+ <div class="g" style="margin-top:12px">
+  <div class="card fl"><h3>KADAR pada kasus esai <i class="t n">Data naskah</i></h3><div class="sc" id="bar"></div><small>Batang di bawah ambang berwarna merah. Geser ambang di tab Kompas.</small></div>
+  <div class="card fl"><h3>Pengamatan KADAR Anda</h3><div class="sc" id="line"></div>
+   <div class="row"><label for="inD" style="margin:0">Sinyal setelah</label><input id="inD" type="number" min="1" max="30" value="3" style="width:70px"><span>pengamatan berturut-turut di bawah ambang</span></div>
+   <div class="row" style="margin-top:8px"><button class="o" id="clr" type="button">Kosongkan</button><button class="o" id="demo2" type="button">Isi data demo</button></div>
+   <div id="sinyal2" role="status" style="margin-top:8px"></div></div>
+ </div>
+</section>
+
+<section id="uji">
+ <h1>Rancangan uji acak</h1>
+ <p>Esai mengusulkan uji tiga bulan: separuh pengguna terpilih acak melihat KADAR, separuh tidak, lalu rata-rata KADAR saat pembelian dibandingkan. Bagian ini membantu mengacak peserta dan menghitung rata-rata dari data yang Anda masukkan. Tidak ada hasil bawaan. <i class="t n">Fungsional</i></p>
+ <div class="g">
+  <div class="card"><h3>1. Acak peserta</h3><label for="inP">Jumlah peserta</label><input id="inP" type="number" min="2" max="400" value="40"><div class="row" style="margin-top:8px"><button id="ac" type="button">Acak</button></div><div id="grp"></div></div>
+  <div class="card"><h3>2. Bandingkan rata-rata KADAR saat pembelian</h3>
+   <label for="tA">Kelompok melihat KADAR</label><textarea id="tA" rows="3" placeholder="contoh: 98,2 99,1 97,5"></textarea>
+   <label for="tB">Kelompok tidak melihat</label><textarea id="tB" rows="3" placeholder="contoh: 96,0 97,3 95,8"></textarea>
+   <small>Pisahkan dengan spasi atau baris baru; koma dianggap desimal.</small>
+   <div class="row" style="margin-top:8px"><button id="hit" type="button">Hitung</button></div><div id="hs" role="status"></div></div>
+ </div>
+</section>
+
+<section id="cara">
+ <h1>Cara kerja mesin</h1>
+ <div class="card"><p><b>KADAR = NAB indikatif ÷ harga pasar × 100.</b> Nilai di bawah 100 berarti harga di atas NAB. Nilai aset dari pembelian = nominal × KADAR ÷ 100, dibulatkan ke Rp100 agar sama dengan contoh esai (Rp1.000.000 menjadi sekitar Rp797.500).</p>
+ <div class="sc"><table><thead><tr><th>Parameter</th><th>Nilai</th><th>Asal</th></tr></thead><tbody>
+ <tr><td>Ambang Pagar</td><td>98</td><td>Esai (ambang awal, merujuk pita ±200 basis poin pada Petajisto, 2017)</td></tr>
+ <tr><td>Harga batas saran</td><td>⌊NAB ÷ (ambang ÷ 100)⌋</td><td>Asumsi desain, supaya KADAR di harga batas tepat di ambang atau lebih</td></tr>
+ <tr><td>Sinyal Balas</td><td>3 pengamatan berturut-turut</td><td>Asumsi desain, belum terkalibrasi</td></tr></tbody></table></div></div>
+ <div class="card" style="margin-top:12px"><h3>Peta modul ke esai</h3><div class="sc"><table><thead><tr><th>Modul</th><th>Fungsi</th><th>Status</th><th>Dasar di esai</th></tr></thead><tbody>
+ <tr><td>Baca</td><td>KADAR dan selisih rupiah di layar beli</td><td><i class="t n">Fungsional</i></td><td>Baca, Pagar, dan Balas</td></tr>
+ <tr><td>Pagar</td><td>Peringatan dan saran harga batas</td><td><i class="t n">Fungsional</i></td><td>Langkah kedua</td></tr>
+ <tr><td>Balas</td><td>Sinyal ke dealer dan BEI</td><td><i class="t s">Simulasi</i></td><td>Langkah ketiga</td></tr>
+ <tr><td>NAB indikatif otomatis</td><td>Umpan iNAV BEI dan harga acuan emas</td><td><i class="t r">Rancangan</i></td><td>Rancangan layak; BEI baru menghitung iNAV ETF saham</td></tr>
+ <tr><td>Dasbor</td><td>Kasus esai dan pengamatan pengguna</td><td><i class="t n">Data naskah</i> <i class="t d">Data demo</i></td><td>Pendahuluan dan Menguji Kompas</td></tr>
+ <tr><td>Uji acak</td><td>Pengacakan dan rata-rata KADAR</td><td><i class="t n">Fungsional</i></td><td>Menguji Kompas</td></tr></tbody></table></div></div>
+ <div class="card" style="margin-top:12px"><h3>Batasan</h3><p>Contoh angka esai memakai NAB per unit yang diumumkan setelah perdagangan, sedangkan rancangan KADAR memakai NAB indikatif selama perdagangan. Purwarupa meminta NAB diisi manual dan tidak terhubung ke data BEI, sekuritas, maupun dealer. KADAR tidak menjanjikan keuntungan karena harga emas tetap dapat turun. Purwarupa ini menunjukkan bahwa gagasan dapat dijalankan, bukan bahwa sistemnya telah teruji di lapangan.</p></div>
+</section>
+</main>
+<footer><div class="card" role="note"><b>Catatan purwarupa.</b> Purwarupa esai, bukan layanan resmi BEI, OJK, atau perusahaan sekuritas mana pun.<div class="legend"><div><i class="t n">Data naskah</i><span>angka dari esai</span></div><div><i class="t d">Data demo</i><span>hanya ilustrasi</span></div><div><i class="t s">Simulasi</i><span>proses yang diperagakan</span></div><div><i class="t r">Rancangan</i><span>belum terhubung ke sistem nyata</span></div></div></div><p>Esai “Melampaui Label Syariah: KADAR sebagai Kompas Digital Investor Muda ETF Emas” oleh Leon Adhyaksa Awindra, Politeknik Keuangan Negara STAN, untuk Capital Market Essay Competition 2026 (GIS BEI UNUSA). Sumber angka: OJK (2026a, 2026b), Bareksa (2026a, 2026b), Google Finance (2026), BEI et al. (2026).</p></footer>
+</div>
+
+<script id="data-demo">
+const DEMO={kasus:[
+ {id:'agu',nama:'12 Agu 2026',harga:1294,nab:1032,s:'n'},
+ {id:'des',nama:'15 Des 2026',harga:231,nab:217.54,s:'n'},
+ {id:'wajar',nama:'Harga wajar',harga:1005,nab:1000,s:'d'}],
+ bar:[{n:'12 Agu (hari ke-2)',v:79.8},{n:'15 Des, dana terbesar',v:94.2},{n:'Produk pembuka, kini',v:99.8}],
+ seri:[99.1,98.4,97.6,97.2,96.9,96.4]};
+</script>
+<script id="engine">
+const Engine={
+ kadar(nab,harga){return nab>0&&harga>0?nab/harga*100:null},
+ nilaiAset(nom,k){return Math.round(nom*k/100/100)*100},
+ pagar(k,amb){return k<amb},
+ hargaBatas(nab,amb){return Math.floor(nab/(amb/100)+1e-9)},
+ beruntun(seri,amb){let n=0;for(let i=seri.length-1;i>=0&&seri[i]<amb;i--)n++;return n},
+ sinyal(seri,amb,hari){return Engine.beruntun(seri,amb)>=hari},
+ rata(a){return a.length?a.reduce((s,x)=>s+x,0)/a.length:null},
+ parse(t){return String(t).split(/[\s;]+/).map(x=>parseFloat(x.replace(',','.'))).filter(Number.isFinite)},
+ acak(n,rnd){const a=Array.from({length:n},(_,i)=>i+1);for(let i=n-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}const h=Math.ceil(n/2);return{lihat:a.slice(0,h).sort((x,y)=>x-y),tidak:a.slice(h).sort((x,y)=>x-y)}}
+};
+if(typeof module!=='undefined')module.exports={Engine,DEMO};
+</script>
+<script id="ui">
+const $=s=>document.querySelector(s),f=(n,d=0)=>n.toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d}),rp=n=>'Rp'+f(n),rq=n=>'Rp'+f(n,Number.isInteger(n)?0:2);
+const S={harga:1294,nab:1032,nom:1000000,amb:98,sm:'n',seri:[],log:[]};
+const E=Engine;
+function addLog(a){$('#logE').hidden=true;S.log.unshift(new Date().toLocaleTimeString('id-ID')+' · '+a);S.log=S.log.slice(0,30);$('#log').innerHTML=S.log.map(x=>'<li>'+x+'</li>').join('')}
+function tag(s){return '<i class="t '+s+'">'+(s==='n'?'Data naskah':'Data demo')+'</i>'}
+function pt(v,r,cx,cy,lo,hi){const t=(Math.min(hi,Math.max(lo,v))-lo)/(hi-lo),a=Math.PI*(1-t);return[cx+r*Math.cos(a),cy-r*Math.sin(a)]}
+function gauge(k,amb){const lo=70,hi=105,cx=120,cy=120,R=96,P=(v,r)=>pt(v,r,cx,cy,lo,hi);
+ const arc=(a,b,c)=>{const p=P(a,R),q=P(b,R);return `<path d="M${p[0]} ${p[1]}A${R} ${R} 0 0 1 ${q[0]} ${q[1]}" stroke="${c}" stroke-width="16" fill="none"/>`};
+ const n=P(k,78),m=P(amb,R+12);
+ return `<svg viewBox="0 0 240 140" width="260" role="img" aria-label="Alat ukur KADAR ${f(k,1)}">${arc(lo,90,'var(--bad)')}${arc(90,amb,'var(--warn)')}${arc(amb,hi,'var(--ok)')}<line x1="${cx}" y1="${cy}" x2="${n[0]}" y2="${n[1]}" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="7" fill="var(--gold)"/><text x="${m[0]}" y="${m[1]-2}" font-size="10" fill="var(--mut)" text-anchor="middle">${f(amb,1)}</text></svg>`}
+function barChart(){const W=460,H=190,amb=S.amb,mn=70,mx=102,y=v=>150-(v-mn)/(mx-mn)*130,bw=80;
+ let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" role="img" aria-label="Batang KADAR kasus esai">`;
+ DEMO.bar.forEach((b,i)=>{const x=40+i*140;s+=`<rect x="${x}" y="${y(b.v)}" width="${bw}" height="${150-y(b.v)}" rx="6" fill="${b.v<amb?'var(--bad)':'var(--ok)'}" opacity=".85"/><text x="${x+bw/2}" y="${y(b.v)-5}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">${f(b.v,1)}</text><text x="${x+bw/2}" y="168" text-anchor="middle" font-size="10" fill="var(--mut)">${b.n}</text>`});
+ return s+`<line x1="20" x2="${W-10}" y1="${y(amb)}" y2="${y(amb)}" stroke="var(--gold)" stroke-dasharray="5 4" stroke-width="2"/><text x="${W-10}" y="${y(amb)-4}" text-anchor="end" font-size="10" fill="var(--gold)">ambang ${f(amb,1)}</text></svg>`}
+function lineChart(){const W=460,H=190,a=S.seri,amb=S.amb;
+ if(!a.length)return '<p class="mut">Belum ada pengamatan. Tekan “Catat pengamatan hari ini” di tab Kompas atau isi data demo.</p>';
+ const mn=Math.min(...a,amb)-2,mx=Math.max(...a,amb)+1,x=i=>30+(a.length>1?i*(W-60)/(a.length-1):(W-60)/2),y=v=>160-(v-mn)/(mx-mn)*140;
+ return `<svg viewBox="0 0 ${W} ${H}" width="${W}" role="img" aria-label="Deret KADAR"><line x1="20" x2="${W-10}" y1="${y(amb)}" y2="${y(amb)}" stroke="var(--gold)" stroke-dasharray="5 4" stroke-width="2"/><polyline fill="none" stroke="var(--ink)" stroke-width="2.5" points="${a.map((v,i)=>x(i)+','+y(v)).join(' ')}"/>${a.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="5" fill="${v<amb?'var(--bad)':'var(--ok)'}"/><text x="${x(i)}" y="${y(v)-9}" text-anchor="middle" font-size="10" fill="var(--ink)">${f(v,1)}</text>`).join('')}</svg>`}
+function sig(){const h=Math.max(1,parseInt($('#inD').value)||3),n=E.beruntun(S.seri,S.amb),on=E.sinyal(S.seri,S.amb,h);
+ const t=on?`<span class="chip bad">Sinyal terkirim</span> KADAR di bawah ${f(S.amb,1)} selama ${n} pengamatan berturut-turut. Diteruskan ke dealer partisipan dan BEI <i class="t s">Simulasi</i>.`:`<span class="chip ok">Belum ada sinyal</span> ${n} dari ${h} pengamatan berturut-turut di bawah ${f(S.amb,1)}.`;
+ $('#sinyal').innerHTML=t;$('#sinyal2').innerHTML=t;$('#balas').innerHTML=`<p class="mut">Pengamatan tercatat: <b>${S.seri.length}</b></p>`}
+function render(){
+ const k=E.kadar(S.nab,S.harga),err=$('#err');
+ if(k===null||!(S.nom>0)){err.textContent='Isi harga pasar, NAB, dan nominal dengan angka lebih dari 0.';return}
+ err.textContent='';
+ const st=$('#srcTag');st.className='t '+S.sm;st.textContent=S.sm==='n'?'Data naskah':'Data demo';
+ const low=E.pagar(k,S.amb),nilai=E.nilaiAset(S.nom,k),hb=E.hargaBatas(S.nab,S.amb);
+ $('#oA').textContent=f(S.amb,1);$('#gauge').innerHTML=gauge(k,S.amb);$('#kv').textContent=f(k,1);
+ const kc=$('#kc');kc.className='chip '+(low?(k<90?'bad':'warn'):'ok');kc.textContent=low?'Pagar aktif':'Dalam pagar';
+ $('#kt').innerHTML=k>100?'Harga pasar di bawah NAB indikatif.':`Dari setiap Rp100 yang dibayar, sekitar <b>Rp${f(k,1)}</b> berwujud nilai aset.`;
+ $('#mk').innerHTML='KADAR <b>'+f(k,1)+'</b>';
+ $('#baca').innerHTML=`Harga pasar <b>${rq(S.harga)}</b> · NAB <b>${rq(S.nab)}</b><br>Pembelian ${rp(S.nom)} memunculkan keterangan nilai aset sekitar <b>${rp(nilai)}</b> (selisih <b style="color:${low?'var(--bad)':'var(--ok)'}">${rp(S.nom-nilai)}</b>).`;
+ $('#pb').textContent='Pasang harga batas '+rp(hb);
+ $('#bar').innerHTML=barChart();$('#line').innerHTML=lineChart();sig();
+}
+function setKasus(c){S.harga=c.harga;S.nab=c.nab;S.sm=c.s;$('#inH').value=c.harga;$('#inN').value=c.nab;rangeH();$('#hasil').textContent='';$('#dlg').hidden=true;render()}
+function rangeH(){const r=$('#rgH');r.min=Math.floor(S.nab*.7);r.max=Math.ceil(S.nab*1.5);r.step=S.nab<500?.5:1;r.value=S.harga}
+$('#pre').innerHTML=DEMO.kasus.map((c,i)=>`<button class="o" type="button" data-k="${i}">${c.nama}</button>`).join('');
+$('#pre').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)setKasus(DEMO.kasus[b.dataset.k])});
+$('#inH').oninput=e=>{S.harga=parseFloat(e.target.value);S.sm='d';$('#rgH').value=S.harga;render()};
+$('#rgH').oninput=e=>{S.harga=parseFloat(e.target.value);$('#inH').value=S.harga;S.sm='d';render()};
+$('#inN').oninput=e=>{S.nab=parseFloat(e.target.value);S.sm='d';rangeH();render()};
+$('#inM').oninput=e=>{S.nom=parseFloat(e.target.value);render()};
+$('#inA').oninput=e=>{S.amb=parseFloat(e.target.value);render()};
+$('#inD').oninput=sig;
+$('#cat').onclick=()=>{const k=E.kadar(S.nab,S.harga);if(k===null)return;S.seri.push(Math.round(k*10)/10);addLog('Catat pengamatan KADAR '+f(k,1));render()};
+const demoSeri=()=>{S.seri=DEMO.seri.slice();addLog('Isi data demo pengamatan');render()};
+$('#demoSeri').onclick=demoSeri;$('#demo2').onclick=demoSeri;
+$('#clr').onclick=()=>{S.seri=[];addLog('Pengamatan dikosongkan');render()};
+$('#beli').onclick=()=>{const k=E.kadar(S.nab,S.harga);if(k===null)return;const u=Math.floor(S.nom/S.harga);
+ if(E.pagar(k,S.amb)){$('#dlgT').innerHTML=`<b>Pagar aktif.</b> KADAR ${f(k,1)} di bawah ${f(S.amb,1)}. Anda dapat memasang harga batas yang mendekati NAB, atau tetap beli. Keputusan ada di tangan Anda.`;$('#dlg').hidden=false;$('#hasil').textContent=''}
+ else{$('#dlg').hidden=true;$('#hasil').textContent=`Simulasi: beli ±${f(u)} unit di harga pasar ${rq(S.harga)}. Tidak ada order sungguhan.`;addLog('Beli di harga pasar, KADAR '+f(k,1))}};
+$('#pb').onclick=()=>{const hb=E.hargaBatas(S.nab,S.amb);$('#dlg').hidden=true;$('#hasil').textContent=`Simulasi: order batas ${rp(hb)} dipasang, menunggu pasar mendekati NAB. Tidak ada order sungguhan.`;addLog('Pasang harga batas '+rp(hb))};
+$('#tb').onclick=()=>{const k=E.kadar(S.nab,S.harga);$('#dlg').hidden=true;$('#hasil').textContent=`Simulasi: Anda memilih tetap membeli di ${rq(S.harga)} dengan KADAR ${f(k,1)}. Tidak ada order sungguhan.`;addLog('Tetap beli di harga pasar, KADAR '+f(k,1)+' (pilihan investor)')};
+$('#ac').onclick=()=>{const n=Math.min(400,Math.max(2,parseInt($('#inP').value)||0)),g=E.acak(n,Math.random),c=a=>a.map(i=>'<span>'+i+'</span>').join('');
+ $('#grp').innerHTML=`<p><b>Melihat KADAR (${g.lihat.length})</b></p><div class="chips">${c(g.lihat)}</div><p><b>Tidak melihat (${g.tidak.length})</b></p><div class="chips">${c(g.tidak)}</div>`};
+$('#hit').onclick=()=>{const a=E.parse($('#tA').value),b=E.parse($('#tB').value),o=$('#hs');
+ if(!a.length||!b.length){o.innerHTML='<p style="color:var(--bad)">Isi angka pada kedua kelompok.</p>';return}
+ const ra=E.rata(a),rb=E.rata(b);o.innerHTML=`<table><tr><th>Kelompok</th><th>n</th><th>Rata-rata KADAR</th></tr><tr><td>Melihat</td><td>${a.length}</td><td>${f(ra,2)}</td></tr><tr><td>Tidak melihat</td><td>${b.length}</td><td>${f(rb,2)}</td></tr></table><p>Selisih: <b>${f(ra-rb,2)}</b> poin. Hanya rata-rata; uji sebenarnya memerlukan analisis lanjutan.</p>`};
+function route(){const id=(location.hash||'#kompas').slice(1);const ok=['kompas','dasbor','uji','cara'].includes(id)?id:'kompas';
+ document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===ok));
+ document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+ok)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+addEventListener('hashchange',route);
+$('#th').onclick=()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=d?'light':'dark'};
+$('#inM').value=S.nom;$('#inA').value=S.amb;setKasus(DEMO.kasus[0]);route();
+(()=>{const c=$('#fx'),x=c.getContext('2d'),m={x:-999,y:-999},rm=matchMedia('(prefers-reduced-motion:reduce)').matches;let W,H,ps=[];
+ function size(){W=c.width=innerWidth;H=c.height=innerHeight;ps=Array.from({length:Math.min(90,Math.round(W*H/15000))},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.2+.7,vx:(Math.random()-.5)*.25,vy:-Math.random()*.35-.05,a:Math.random()*.25+.12}));if(rm)draw()}
+ function draw(){x.clearRect(0,0,W,H);
+  for(const p of ps){const dx=p.x-m.x,dy=p.y-m.y,d=Math.hypot(dx,dy);if(d<140&&d>0){p.x+=dx/d*1.8;p.y+=dy/d*1.8}if(!rm){p.x+=p.vx;p.y+=p.vy}
+   if(p.y<-6){p.y=H+6;p.x=Math.random()*W}if(p.x<-6)p.x=W+6;if(p.x>W+6)p.x=-6}
+  for(let i=0;i<ps.length;i++){const p=ps[i];x.beginPath();x.fillStyle='rgba(214,162,28,'+p.a+')';x.arc(p.x,p.y,p.r,0,7);x.fill();
+   for(let j=i+1;j<ps.length;j++){const q=ps[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<110){x.strokeStyle='rgba(214,162,28,'+(.1*(1-d/110))+')';x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}}
+  if(!rm)requestAnimationFrame(draw)}
+ addEventListener('resize',size);
+ addEventListener('pointermove',e=>{m.x=e.clientX;m.y=e.clientY;const s=document.documentElement.style;s.setProperty('--mx',e.clientX+'px');s.setProperty('--my',e.clientY+'px')});
+ size();if(!rm)draw()})();
+</script>
+</body>
+</html>
